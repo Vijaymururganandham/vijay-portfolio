@@ -1,0 +1,104 @@
+// The finale's two canvases stage the supplied plate and a quiet veil of smoke.
+//
+//   back   the complete plate (wordmark + figure + red fog)
+//   front  a quiet veil of foreground smoke
+//
+// Both layers share the same cover mapping so the overlay stays anchored.
+
+import { program, unitQuad, texture, upload, bind, loadImage } from '../gl/renderer.js';
+import { V6, F6_PLATE, F6_SMOKE } from '../gl/shaders6.js';
+
+const FRAME = [1600, 900];
+
+export class Finale {
+  constructor(back, glB, front, glF) {
+    this.back = { canvas: back, gl: glB };
+    this.front = { canvas: front, gl: glF };
+    this.pB = { plate: program(glB, V6, F6_PLATE, 'plate6') };
+    this.pF = { smoke: program(glF, V6, F6_SMOKE, 'smoke6') };
+    this.quadB = unitQuad(glB);
+    this.quadF = unitQuad(glF);
+    this.texB = { plate: texture(glB), grain: texture(glB, { wrap: 'repeat' }) };
+    this.texF = { grain: texture(glF, { wrap: 'repeat' }) };
+    this.par = { x: 0, y: 0 };
+  }
+
+  async load() {
+    const [plate, grain] = await Promise.all([
+      loadImage('public/fin/plate.jpg'),
+      loadImage('public/tex/grain.png'),
+    ]);
+    upload(this.back.gl, this.texB.plate, plate);
+    upload(this.back.gl, this.texB.grain, grain);
+    upload(this.front.gl, this.texF.grain, grain);
+  }
+
+  resize(w, h, dpr) {
+    for (const side of [this.back, this.front]) {
+      const W = Math.round(w * dpr);
+      const H = Math.round(h * dpr);
+      if (side.canvas.width !== W || side.canvas.height !== H) {
+        side.canvas.width = W;
+        side.canvas.height = H;
+      }
+      side.gl.viewport(0, 0, W, H);
+    }
+    this.cssW = w;
+    this.cssH = h;
+    const s = Math.max(w / FRAME[0], h / FRAME[1]);
+    this.fit = { s, ox: (w - FRAME[0] * s) / 2, oy: (h - FRAME[1] * s) / 2 };
+  }
+
+  render(t, s) {
+    const aspect = this.cssW / this.cssH;
+    const f = this.fit;
+    const sx = this.cssW / (FRAME[0] * f.s);
+    const sy = this.cssH / (FRAME[1] * f.s);
+    const ox = -f.ox / (FRAME[0] * f.s);
+    const oy = -f.oy / (FRAME[1] * f.s);
+
+    {
+      const gl = this.back.gl;
+      gl.disable(gl.DEPTH_TEST);
+      gl.disable(gl.BLEND);
+      gl.clearColor(0, 0, 0, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindVertexArray(this.quadB);
+      const pr = this.pB.plate;
+      gl.useProgram(pr.p);
+      gl.uniform1i(pr.u.uPlate, bind(gl, this.texB.plate, 0));
+      gl.uniform1i(pr.u.uGrain, bind(gl, this.texB.grain, 1));
+      gl.uniform4f(pr.u.uCover, sx, sy, ox, oy);
+      gl.uniform1f(pr.u.uTime, t);
+      gl.uniform1f(pr.u.uAspect, aspect);
+      gl.uniform1f(pr.u.uGlow, s.glow);
+      gl.uniform1f(pr.u.uWord, s.word);
+      gl.uniform2f(pr.u.uPar, this.par.x, this.par.y);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      gl.bindVertexArray(null);
+    }
+
+    {
+      const gl = this.front.gl;
+      gl.disable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.bindVertexArray(this.quadF);
+
+      gl.blendFunc(gl.ONE, gl.ONE);
+      {
+        const pr = this.pF.smoke;
+        gl.useProgram(pr.p);
+        gl.uniform1i(pr.u.uGrain, bind(gl, this.texF.grain, 0));
+        gl.uniform1f(pr.u.uTime, t);
+        gl.uniform1f(pr.u.uAspect, aspect);
+        gl.uniform1f(pr.u.uOp, s.fog);
+        gl.uniform2f(pr.u.uPar, this.par.x, this.par.y);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      gl.bindVertexArray(null);
+    }
+  }
+}
