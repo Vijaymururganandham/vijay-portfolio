@@ -1,0 +1,443 @@
+/* ==========================================================================
+   Scene four — the project universe.
+   The reference image is rebuilt as living layers: the room is the extracted
+   plate on canvas, the twelve screens are DOM buttons wearing sprites cut
+   from that same image, the creator is its matted centre. This sheet carries
+   the layer stack, the hover life and the caption typography; the entrance
+   choreography itself is driven per-frame from boot4.js.
+   ========================================================================== */
+
+.gallery {
+  position: relative;
+  height: 260svh;
+  background: #000;
+}
+
+.gallery.is-whole-scene {
+  height: 100svh;
+}
+
+.gallery__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+
+#galleryStage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* the 3D room the cards live in */
+.gallery__world {
+  position: absolute;
+  inset: 0;
+  perspective: 1200px;
+  perspective-origin: 50% 42%;
+}
+
+.gallery__deck {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Cards. The sprite carries the reference's own bezel, rim light and glow,
+   so the button is chrome-free: no border, no background — just the pixels,
+   an easing inner shell for hover/float, and a tinted shadow when lifted.
+   -------------------------------------------------------------------------- */
+
+.g-card {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.g-card__in {
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.5s ease;
+  animation: gFloat calc(5.6s + var(--i, 0) * 0.63s) ease-in-out
+             calc(var(--i, 0) * -1.27s) infinite alternate paused;
+}
+.gallery.is-live .g-card__in { animation-play-state: running; }
+
+.g-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* hover: toward the camera, a touch brighter, its glow deepened — and the
+   rest of the room eases back a breath so the depth reads */
+.g-card:hover .g-card__in,
+.g-card:focus-visible .g-card__in {
+  transform: translateZ(30px) scale(1.022);
+  filter: brightness(1.12) drop-shadow(0 10px 34px var(--tint, rgba(255, 140, 60, 0.4)));
+}
+.g-card:focus-visible {
+  outline: none;
+}
+.gallery__deck.is-hot .g-card:not(:hover):not(:focus-visible) .g-card__in {
+  transform: translateZ(-12px) scale(0.992);
+  filter: brightness(0.9);
+}
+
+@keyframes gFloat {
+  from { translate: 0 0; rotate: 0.001deg; }
+  to { translate: 0 -7px; rotate: -0.35deg; }
+}
+
+.gallery__person {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+/* --------------------------------------------------------------------------
+   Corner captions — the reference's HUD. Letterspaced hairline sans, amber
+   headline, dashes as punctuation. They type themselves in on .is-labels.
+   -------------------------------------------------------------------------- */
+
+.g-label {
+  position: absolute;
+  margin: 0;
+  font-family: var(--ui);
+  font-size: clamp(8px, 0.72vw, 12px);
+  font-weight: 400;
+  line-height: 2.05;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: rgba(212, 208, 205, 0.6);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.9s ease calc(var(--li, 0) * 0.14s),
+              transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--li, 0) * 0.14s);
+  pointer-events: none;
+}
+.gallery.is-labels .g-label { opacity: 1; transform: none; }
+
+.g-label--projects {
+  top: calc(var(--hdr-h) + clamp(8px, 2vh, 22px));
+  left: clamp(20px, 3vw, 52px);
+  font-size: clamp(10px, 0.92vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.52em;
+  color: #d8b183;
+}
+.g-label--projects::after,
+.g-label--ideas::after,
+.g-label--scroll::after,
+.g-label--tomorrow::after {
+  content: '';
+  display: block;
+  width: 1.6em;
+  height: 1px;
+  margin-top: 1.1em;
+  background: currentColor;
+  opacity: 0.55;
+}
+.g-label--ideas {
+  top: clamp(90px, 15.5vh, 150px);
+  left: clamp(20px, 3vw, 52px);
+}
+.g-label--ideas b { font-weight: 500; color: rgba(232, 226, 220, 0.82); }
+.g-label--scroll {
+  top: calc(var(--hdr-h) + clamp(8px, 2vh, 22px));
+  right: clamp(20px, 3vw, 52px);
+}
+.g-label--real {
+  bottom: clamp(20px, 6vh, 60px);
+  left: clamp(20px, 3vw, 52px);
+}
+.g-label--tomorrow {
+  bottom: clamp(20px, 6vh, 60px);
+  right: clamp(20px, 3vw, 52px);
+}
+
+/* the red index over the hero screen — placed by boot4 from frame coords */
+.g-label--num {
+  font-family: var(--ui);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #c8382b;
+  transition-delay: 0.5s;
+}
+
+/* --------------------------------------------------------------------------
+   Portrait: keep captions close to the edges and out of the way.
+   -------------------------------------------------------------------------- */
+
+.gallery.is-portrait .g-label--ideas { top: clamp(64px, 9vh, 110px); }
+.gallery.is-portrait .g-label--real,
+.gallery.is-portrait .g-label--tomorrow { bottom: clamp(14px, 3vh, 30px); }
+.gallery.is-portrait .g-label--num { display: none; }
+
+/* --------------------------------------------------------------------------
+   Fallbacks
+   -------------------------------------------------------------------------- */
+
+.gallery.is-fallback #galleryStage { display: none; }
+.gallery.is-fallback .gallery__pin {
+  background: #000 url('../../public/projects/plate.jpg') center / cover no-repeat;
+}
+.gallery.is-set .g-card,
+.gallery.is-set .gallery__person { opacity: 1; }
+.gallery.is-set .g-label { opacity: 1; transform: none; }
+
+.gallery.is-whole-scene .gallery__pin {
+  background: #000 url('../../public/projects/plate.jpg') center / contain no-repeat;
+}
+.gallery__screen-fx {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 177.7778svh);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+.gallery__screen {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  filter: drop-shadow(0 0 3px rgba(98, 195, 255, 0.14));
+  pointer-events: auto;
+}
+.gallery__screen::before,
+.gallery__screen::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.gallery__screen::before {
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(112deg, transparent 39%, rgba(153, 225, 255, 0.15) 46%,
+    rgba(188, 238, 255, 0.42) 50%, rgba(255, 255, 255, 0.2) 52%, transparent 60%);
+  background-size: 240% 100%;
+  background-position: 140% 0;
+}
+.gallery__screen::after {
+  top: 9%;
+  right: 8%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #83e8ff;
+  box-shadow: 0 0 7px 2px rgba(89, 218, 255, 0.72);
+  opacity: 0.18;
+}
+.gallery__screen-scanline {
+  position: absolute;
+  top: 90%;
+  left: 7%;
+  right: 7%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(133, 225, 255, 0.82), transparent);
+  box-shadow: 0 0 5px rgba(88, 209, 255, 0.55);
+  opacity: 0.48;
+  transition: top 120ms linear, opacity 180ms ease, filter 180ms ease;
+  pointer-events: none;
+}
+.gallery__screen:hover .gallery__screen-scanline {
+  opacity: 0.9;
+  filter: brightness(1.2);
+}
+.gallery.is-screen-active .gallery__screen::before {
+  animation: dashboardSweep 6.4s ease-in-out var(--screen-delay) infinite;
+}
+.gallery.is-screen-active .gallery__screen::after {
+  animation: dashboardPulse 2.8s ease-in-out var(--screen-delay) infinite;
+}
+@keyframes dashboardSweep {
+  0%, 8% { background-position: 140% 0; opacity: 0; }
+  17% { opacity: 0.7; }
+  46% { background-position: -40% 0; opacity: 0.55; }
+  56%, 100% { background-position: -40% 0; opacity: 0; }
+}
+@keyframes dashboardPulse {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.95; }
+}
+.gallery.is-whole-scene #galleryStage,
+.gallery.is-whole-scene .gallery__deck,
+.gallery.is-whole-scene .gallery__person,
+.gallery.is-whole-scene .g-label:not(.g-label--projects) {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Case study modal — black + crimson aesthetic matching the portfolio
+   -------------------------------------------------------------------------- */
+
+.c-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 4vw, 40px);
+  opacity: 0;
+  transition: opacity 0.28s var(--ease-out);
+}
+.c-modal[hidden] { display: none; }
+.c-modal.is-open { opacity: 1; }
+
+.c-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.c-modal__panel {
+  position: relative;
+  width: min(640px, 100%);
+  max-height: min(86svh, 760px);
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 40px);
+  background: linear-gradient(160deg, rgba(24, 6, 7, 0.96), rgba(8, 8, 8, 0.98));
+  border: 1px solid rgba(222, 27, 28, 0.35);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.85), 0 0 60px rgba(222, 27, 28, 0.14);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.36s var(--ease-out);
+}
+.c-modal.is-open .c-modal__panel { transform: none; }
+
+.c-modal__close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--paper);
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.c-modal__close:hover,
+.c-modal__close:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  outline: none;
+}
+
+.c-modal__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+.c-modal__num {
+  color: var(--ink-hot);
+  font-weight: 700;
+}
+.c-modal__cat {
+  color: #d8b183;
+}
+
+.c-modal__title {
+  margin: 0 36px 8px 0;
+  font-family: var(--disp);
+  font-size: clamp(24px, 3.4vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+  color: var(--paper);
+}
+
+.c-modal__meta {
+  margin: 0 0 18px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(212, 208, 205, 0.62);
+}
+
+.c-modal__impact {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-left: 2px solid var(--ink);
+  background: rgba(222, 27, 28, 0.09);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #f4e6e4;
+}
+
+.c-modal__summary {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.62;
+  font-weight: 300;
+  color: rgba(237, 237, 237, 0.86);
+}
+
+.c-modal__bullets {
+  margin: 0 0 22px;
+  padding: 0 0 0 18px;
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 300;
+  color: rgba(237, 237, 237, 0.78);
+}
+.c-modal__bullets li::marker { color: var(--ink); }
+
+.c-modal__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.c-modal__tools span {
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(237, 237, 237, 0.8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .g-card__in { animation: none; }
+  .g-label { transition-duration: 0.01ms; transition-delay: 0s; }
+  .c-modal, .c-modal__panel { transition-duration: 0.01ms; }
+  .gallery__screen::before,
+  .gallery__screen::after { animation: none !important; }
+  .gallery__screen-scanline {
+    top: 50% !important;
+    opacity: 0;
+    transition: none;
+  }
+}
