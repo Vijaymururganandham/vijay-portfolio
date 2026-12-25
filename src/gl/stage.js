@@ -50,7 +50,7 @@ export class Stage {
     this.word = null;
     this.layout = null;
     this.parallax = { x: 0, y: 0 };
-    // exposed so the distressing can be dialled in against the reference art
+    // exposed so the distressing can be dialled in against the design
     this.wear = 0.44;
     this.wearGain = 2.1;
     this.wearScale = 5.6;

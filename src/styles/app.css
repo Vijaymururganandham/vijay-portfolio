@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GIREESH — hero
+   VIJAY — hero
    The artwork itself (background, wordmark, the three people) is drawn on the
    WebGL canvas. Everything in this file is the furniture layered over it:
    header, welcome strip, chips, arrows, dot grids.
@@ -12,7 +12,7 @@
 }
 @font-face {
   font-family: 'Oswald';
-  src: url('../../public/fonts/oswald-300.woff2') format('woff2');
+  src: url('../../public/fonts/oswald-400.woff2') format('woff2');
   font-weight: 300; font-style: normal; font-display: swap;
 }
 @font-face {
@@ -22,17 +22,17 @@
 }
 @font-face {
   font-family: 'Oswald';
-  src: url('../../public/fonts/oswald-500.woff2') format('woff2');
+  src: url('../../public/fonts/oswald-400.woff2') format('woff2');
   font-weight: 500; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Oswald';
-  src: url('../../public/fonts/oswald-600.woff2') format('woff2');
+  src: url('../../public/fonts/oswald-400.woff2') format('woff2');
   font-weight: 600; font-style: normal; font-display: swap;
 }
 @font-face {
   font-family: 'Oswald';
-  src: url('../../public/fonts/oswald-700.woff2') format('woff2');
+  src: url('../../public/fonts/oswald-400.woff2') format('woff2');
   font-weight: 700; font-style: normal; font-display: swap;
 }
 

@@ -1,6 +1,6 @@
 // Composition geometry.
 //
-// Proportions adapted from the reference hero for VIJAY:
+// Proportions adapted from the hero design for VIJAY:
 //   Wordmark fits across viewport width via TARGET_RATIO
 //   WELCOME strip centred near top, floating chips at edges
 // The word is then fitted to whatever viewport it lands in without ever
@@ -72,9 +72,10 @@ export function computeLayout(w, h) {
     hero: { h: heroH, cx, feet },
     // clear of the header band and clear of his head; it renders in front of
     // the typography, so it stays readable wherever it lands
-    welcomeY: portrait ? (feet - heroH) - h * 0.075 : h * 0.175,
+    welcomeY: portrait ? (feet - heroH) - h * 0.165 : h * 0.175,
     legend: portrait
-      ? { x: w * 0.955, y: capTop - h * 0.052, h: 20, alignRight: true }
+      // on phones the chip sits above his head, between the welcome line and the face
+      ? { x: w * 0.955, y: (feet - heroH) - h * 0.112, h: 20, alignRight: true }
       : { x: w * 0.975, y: h * REF.legend.y,
           h: Math.max(18, h * REF.legend.h), alignRight: true },
     artist: portrait

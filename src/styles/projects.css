@@ -1,6 +1,6 @@
 /* ==========================================================================
    Scene four — the project universe.
-   The reference image is rebuilt as living layers: the room is the extracted
+   The design image is rebuilt as living layers: the room is the extracted
    plate on canvas, the twelve screens are DOM buttons wearing sprites cut
    from that same image, the creator is its matted centre. This sheet carries
    the layer stack, the hover life and the caption typography; the entrance
@@ -49,7 +49,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Cards. The sprite carries the reference's own bezel, rim light and glow,
+   Cards. The sprite carries the design's own bezel, rim light and glow,
    so the button is chrome-free: no border, no background — just the pixels,
    an easing inner shell for hover/float, and a tinted shadow when lifted.
    -------------------------------------------------------------------------- */
@@ -114,7 +114,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Corner captions — the reference's HUD. Letterspaced hairline sans, amber
+   Corner captions — the design's HUD. Letterspaced hairline sans, amber
    headline, dashes as punctuation. They type themselves in on .is-labels.
    -------------------------------------------------------------------------- */
 
@@ -198,14 +198,14 @@
 
 .gallery.is-fallback #galleryStage { display: none; }
 .gallery.is-fallback .gallery__pin {
-  background: #000 url('../../public/projects/plate.jpg') center / cover no-repeat;
+  background: #000 url('../../public/projects/plate.webp') center / cover no-repeat;
 }
 .gallery.is-set .g-card,
 .gallery.is-set .gallery__person { opacity: 1; }
 .gallery.is-set .g-label { opacity: 1; transform: none; }
 
 .gallery.is-whole-scene .gallery__pin {
-  background: #000 url('../../public/projects/plate.jpg') center / contain no-repeat;
+  background: #000 url('../../public/projects/plate.webp') center / contain no-repeat;
 }
 .gallery__screen-fx {
   position: absolute;

@@ -1,4 +1,4 @@
-// Renders GIREESH into a single coverage texture and reports the ink rectangle
+// Renders VIJAY into a single coverage texture and reports the ink rectangle
 // of every individual letter.
 //
 // Why a texture and not DOM text: the two people who live inside the G and the H
@@ -6,9 +6,9 @@
 // mask and the visible letter are the same pixels, so they can never drift apart
 // by even a subpixel, at any size or device pixel ratio.
 //
-// The reference artwork is set in a compressed heavy grotesque. Anton is the
+// The design is set in a compressed heavy grotesque. Anton is the
 // closest widely available face but is naturally wider, so a single horizontal
-// scale is solved for at runtime to hit the reference's measured
+// scale is solved for at runtime to hit the design's measured
 // word-width : cap-height ratio. One uniform scale keeps the letterforms
 // consistent with each other; per-letter fitting would distort the I into a slab
 // while squeezing the E, which is what makes lettering look counterfeit.
@@ -51,7 +51,7 @@ export function buildWord(capHeightPx, maxTexture = 4096) {
   let size = (capHeightPx / capAt) * probe;
 
   // Natural ink extent at that size, with a touch of negative tracking to match
-  // the tightly packed reference setting. Ink extent is NOT the sum of advances:
+  // the tightly packed design setting. Ink extent is NOT the sum of advances:
   // side bearings and overhangs mean the painted edges sit inside (or outside)
   // the advance box, so the pen is walked and the real painted extremes taken.
   c.font = `${size}px Anton, "Arial Narrow", Impact, sans-serif`;

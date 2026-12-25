@@ -1,4 +1,4 @@
-// The finale - the closing shot, built from the reference's own pixels.
+// The finale - the closing shot, built from the design's own pixels.
 // The plate (wordmark + red fog + his smoke) and the matted man are cut from
 // Footer image.jpg by tools/extract_fin.py; these shaders stage the reveal
 // and keep the frame breathing.

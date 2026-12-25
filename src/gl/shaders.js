@@ -25,7 +25,7 @@ void main(){
 }`;
 
 // --------------------------------------------------------------------------
-// Background: not a flat fill. A flat #000 reads as "screen off"; the reference
+// Background: not a flat fill. A flat #000 reads as "screen off"; the design
 // art has a faint mottled black, so the plate gets a low-amplitude texture, a
 // deep vignette and a slow red ember behind the wordmark.
 // --------------------------------------------------------------------------

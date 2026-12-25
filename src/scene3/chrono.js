@@ -231,9 +231,9 @@ export class Chrono {
       gl.uniform1f(pr.u.uReveal, s.clock);
       gl.uniform1f(pr.u.uHand, hand);
       // the ornate second hand rides 150 degrees round from the pointer,
-      // exactly the pairing the reference frame shows
+      // exactly the pairing the design frame shows
       // the ornate companion hand rides 74deg ahead of the beam, so the pair
-      // hangs from the pivot like a set of dividers -- the reference pose
+      // hangs from the pivot like a set of dividers -- the design pose
       gl.uniform1f(pr.u.uHand2, hand + 1.29);
       gl.uniform2f(pr.u.uTarget, nodeScr[0], nodeScr[1]);
       gl.uniform1f(pr.u.uBeam, s.energy);

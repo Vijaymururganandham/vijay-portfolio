@@ -22,7 +22,8 @@ import { initFinale } from './scene6/boot6.js';
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 const MEDIA = 'public/media/';
-const MIN_BLACK = 620;          // the darkness must be felt, even on a fast line
+const MIN_BLACK = 250;          // a brief beat of black before the opening
+const MAX_WAIT = 4000;          // never hold the page longer than this for the hero clip
 
 const root = document.documentElement;
 const boot = document.getElementById('boot');
@@ -91,13 +92,14 @@ async function main() {
   window.addEventListener('resize', debounce(layout, 140));
   window.addEventListener('orientationchange', () => setTimeout(layout, 220));
 
-  await app.clips.hero.whenReady();
+  // slow networks: start with whatever has loaded rather than a long black screen
+  await Promise.race([app.clips.hero.whenReady(), wait(MAX_WAIT)]);
   tick();
 
   const held = performance.now() - startedAt;
   if (held < MIN_BLACK) await wait(MIN_BLACK - held);
 
-  const playing = await app.clips.hero.play();
+  const playing = await Promise.race([app.clips.hero.play(), wait(2500).then(() => true)]);
 
   // the later scenes build while the hero plays, so scrolling into them is
   // instant; each one runs only while it is actually on screen
@@ -121,19 +123,6 @@ function begin() {
   app.running = true;
   bindPointer();
 
-  // ?t=4.2 starts the sequence part-way through, and ?t=end lands on the
-  // settled composition. Purely a review aid for tuning a single beat without
-  // sitting through the whole opening each time.
-  const q = new URLSearchParams(location.search).get('t');
-  if (q !== null) {
-    const at = q === 'end' ? T.settled : parseFloat(q);
-    if (Number.isFinite(at)) {
-      app.t0 = performance.now() - at * 1000;
-      for (const [when, name] of CUES) {
-        if (at >= when) { app.fired.add(name); root.classList.add(`is-${name}`); }
-      }
-    }
-  }
   if (reduced) {
     // honour the preference fully: land on the finished composition and hold it
     // still - no build-up, no looping walk, no drifting grain
@@ -302,7 +291,7 @@ navLinks.forEach((a) => {
 
 // keep active nav state synced with visible section
 if ('IntersectionObserver' in window) {
-  const sections = ['#universe', '#chrono', '#gallery', '#fin']
+  const sections = ['#universe', '#chrono', '#gallery', '#work', '#fin']
     .map((sel) => document.querySelector(sel))
     .filter(Boolean);
   const spy = new IntersectionObserver((entries) => {
@@ -339,22 +328,5 @@ document.addEventListener('visibilitychange', () => {
     else if (app.heroOnScreen !== false) c.play();
   }
 });
-
-// Review hook. Draws one frame on demand and reads the framebuffer in the SAME
-// task, because the context is created without preserveDrawingBuffer. Rendering
-// here rather than piggy-backing on the animation loop means it still works when
-// the tab is hidden and rAF is throttled to a stop.
-window.__shot = async (name = 'shot', at = null) => {
-  if (!app.word) return 'not ready';
-  const t = at !== null ? at : (performance.now() - app.t0) / 1000;
-  app.stage.render(sample(t, app.word.letters.length, app.order), t, app.clips);
-  const url = app.stage.canvas.toDataURL('image/png');
-  await fetch(`/__shot?name=${encodeURIComponent(name)}`,
-    { method: 'POST', body: url });
-  return `${app.stage.canvas.width}x${app.stage.canvas.height} @ t=${t.toFixed(2)}`;
-};
-
-// live tuning of the letter surface while matching the reference art
-window.__tune = (k, v) => { app.stage[k] = v; return app.stage[k]; };
 
 main().catch((e) => degrade(e.message));

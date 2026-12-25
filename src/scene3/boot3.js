@@ -92,17 +92,17 @@ export async function initChrono() {
     for (let i = 0; i < cards.length; i++) {
       const c = L.cards[i];
       const el = cards[i];
-      // The reference's cards are ~8-12% of frame width — faithful, but at
+      // The design's cards are ~8-12% of frame width — faithful, but at
       // that size the body copy is unreadable on a real screen (it needed a 3x
       // zoom to read in the poster itself). They are scaled up just enough to
       // be legible while keeping the measured progression and spacing, so the
-      // composition still reads as the reference.
+      // composition still reads as the design.
       const w = portrait ? c.w : c.w * 1.62;
       el.style.width = `${w}px`;
       el.style.left = `${c.x}px`;
       el.style.top = `${c.y}px`;
       // cards lean with the rail; the tangent at 2021 is steep and at 2026
-      // almost flat, which is exactly the lean the reference has
+      // almost flat, which is exactly the lean the design has
       const tilt = portrait ? 0 : (L.angles[i] - L.angles[L.angles.length - 1]) * 14;
       el.style.setProperty('--tilt', `${tilt.toFixed(2)}deg`);
       el.style.setProperty('--depth', String(i));
@@ -195,23 +195,6 @@ export async function initChrono() {
     else if (state.visible) start();
   });
 
-  // review hook, same contract as the other two scenes
-  window.__shot3 = async (name = 'chrono', at = null) => {
-    const t = at !== null ? at : (performance.now() - state.started) / 1000;
-    chrono.render(t, 0.016);
-    // flatten both layers, back canvas then front, exactly as stacked
-    const flat = document.createElement('canvas');
-    flat.width = canvas.width;
-    flat.height = canvas.height;
-    const c2 = flat.getContext('2d');
-    c2.drawImage(canvas, 0, 0);
-    if (chrono.front) c2.drawImage(chrono.front.canvas, 0, 0);
-    const url = flat.toDataURL('image/png');
-    await fetch(`/__shot?name=${encodeURIComponent(name)}`,
-      { method: 'POST', body: url });
-    return `${canvas.width}x${canvas.height} @ t=${t.toFixed(2)}`;
-  };
-  window.__chrono = chrono;
 
   return { chrono, section, setTarget };
 }

@@ -71,7 +71,7 @@ void main(){
     float r = length(fp);
     float a = atan(fp.y, fp.x);
 
-    // The pool of warm light behind the figure. The reference never lights the
+    // The pool of warm light behind the figure. The design never lights the
     // man himself - it lights the floor BEHIND him and lets his silhouette
     // read dark against it. This is most of what makes him visible.
     vec2 fd = vec2((p.x - uFig.x) * uAspect, (p.y - uFig.y + 0.10) * 2.1);
@@ -181,7 +181,7 @@ void main(){
 
   // --- the beam thrown at the active year ---------------------------------
   // A cone of light from the pivot to the year it points at, with a hot core
-  // line running its centre and a flood where it lands — the reference's
+  // line running its centre and a flood where it lands — the design's
   // signature: the clock PROJECTS light into the timeline.
   float da = a - uHand;
   da = atan(sin(da), cos(da));
@@ -200,7 +200,7 @@ void main(){
   col += vec3(1.0, 0.90, 0.78) * h1 * 1.05 * draw;
 
   // --- the ornate secondary hand -------------------------------------------
-  // the reference pairs the beam with a decorative cream hand carrying a
+  // the design pairs the beam with a decorative cream hand carrying a
   // pierced screw ornament partway down and a fine needle tip
   float h2 = handShape(d, uHand2, 0.30, 0.0056, 0.0008);
   col += vec3(0.98, 0.84, 0.66) * h2 * 0.95 * draw;
@@ -269,7 +269,7 @@ void main(){
                * step(a, max(uSpan.x, uSpan.y) + 0.02);
   float drawn = smoothstep(uReveal + 0.02, uReveal - 0.06, u);
 
-  // the reference rail is a double track with a soft glow between the lines
+  // the design rail is a double track with a soft glow between the lines
   float line = smoothstep(0.0016, 0.0, abs(r - (uArc.z - 0.0035)));
   float line2 = smoothstep(0.0014, 0.0, abs(r - (uArc.z + 0.0035)));
   float glow = exp(-pow((r - uArc.z) / 0.011, 2.0));
@@ -357,7 +357,7 @@ void main(){
   if(edge > 0.001){
     vec2 nn = normalize(n);
     // key rim from the active-year side, plus a weaker fill on the opposite
-    // edge and a halo on upward-facing hair — the reference wraps him softly
+    // edge and a halo on upward-facing hair — the design wraps him softly
     // on BOTH sides rather than etching one hard outline
     float key = clamp(dot(nn, normalize(uLightDir)), 0.0, 1.0);
     float fill = clamp(dot(nn, normalize(vec2(-uLightDir.x, uLightDir.y))), 0.0, 1.0);

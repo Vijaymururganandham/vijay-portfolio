@@ -1,6 +1,6 @@
 // Geometry for the time machine.
 //
-// Every number here was measured off the supplied reference. The six timeline
+// Every number here was measured off the design. The six timeline
 // nodes were located by detecting their glow, and a least-squares circle fit
 // through them closed to within +/-3px — so the timeline really is a circular
 // arc, and it is rebuilt here as one rather than approximated by a spline
@@ -26,29 +26,29 @@ export const YEARS = [
     year: '2021',
     img: '2023.jpg',
     key: 'Delivery Guru',
-    lines: ['SEO Executive', '12 UK restaurant sites', '80% say-do ratio'],
+    lines: ['SEO Executive', '12 UK restaurant sites', 'Local & technical SEO'],
   },
   {
     year: '2022',
     img: '2024.jpg',
-    key: 'Pixel Web Solutions · SEO Analyst',
-    lines: ['Coinsclone Web3 SaaS', '74% revenue uplift', 'X Ads & Page-1 SEO'],
+    key: 'Pixel Web Solutions · SEO Analyst (2022–25)',
+    lines: ['Client: Coinsclone (Web3 SaaS)', '74% revenue uplift', 'Page 3 → Page 1 SEO'],
   },
   {
     year: '2025',
     img: '2025.jpg',
     key: 'Promoted · Sr. SEO Analyst',
-    lines: ['13% → 30% CVR lift', '5K → 15K sessions', '100K+ KOC reach'],
+    lines: ['13% → 30% conversion rate', '5K → 15K monthly sessions', '+125% organic inquiries'],
   },
   {
     year: '2026',
     img: '2026.jpg',
     key: '4Labs Technologies · Senior Digital Marketing Specialist',
-    lines: ['Six-figure Google Ads', '+60% active users', 'Recruit360.AI & AdTech'],
+    lines: ['Six-figure (INR) Google Ads', '+60% active users', 'Product launch: Recruit360.AI'],
   },
 ];
 
-// measured in the 1280x720 reference, stored as fractions of the frame
+// measured in the 1280x720 design, stored as fractions of the frame
 const REF = {
   nodes: [
     [0.2226, 0.1456],
@@ -68,7 +68,7 @@ const REF = {
     [0.8180, 0.5292, 0.124],
   ],
   pivot: [0.6991, 0.0483],   // the clock's hand pivot
-  // The dial is NOT concentric with the hand in the reference — it is a much
+  // The dial is NOT concentric with the hand in the design — it is a much
   // larger circle whose centre sits well above frame, which is why only a
   // shallow sweep of its rim is ever on screen. Centre offset from the pivot,
   // radius in height units.
@@ -84,7 +84,7 @@ const REF = {
 };
 
 /**
- * Fit the reference composition to the current viewport.
+ * Fit the design composition to the current viewport.
  *
  * The poster is 16:9. On a wider screen the composition is anchored by height
  * and allowed to breathe sideways; on a narrower one it is anchored by width so
